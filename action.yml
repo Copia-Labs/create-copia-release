@@ -1,0 +1,52 @@
+name: 'Create Copia Release'
+description: 'Create a release on a Copia instance via the REST API'
+author: 'Copia Automation'
+
+inputs:
+  server_url:
+    description: 'Base URL of the Copia instance (e.g. https://app.copia.io)'
+    required: true
+  token:
+    description: 'Personal access token for authentication'
+    required: true
+  owner:
+    description: 'Repository owner (user or organization)'
+    required: true
+  repo:
+    description: 'Repository name'
+    required: true
+  tag_name:
+    description: 'Tag name for the release (e.g. v1.0.0)'
+    required: true
+  target:
+    description: 'Branch or commit SHA to tag (defaults to the repo default branch)'
+    required: false
+    default: ''
+  name:
+    description: 'Release title'
+    required: false
+    default: ''
+  body:
+    description: 'Release description / notes'
+    required: false
+    default: ''
+  draft:
+    description: 'Create as a draft release'
+    required: false
+    default: 'false'
+  prerelease:
+    description: 'Mark as a prerelease'
+    required: false
+    default: 'false'
+
+outputs:
+  release_id:
+    description: 'The ID of the created release'
+  release_url:
+    description: 'The HTML URL of the created release'
+  json:
+    description: 'The full JSON API response'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

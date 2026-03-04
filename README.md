@@ -11,7 +11,6 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 ```yaml
 - uses: Copia-Labs/create-copia-release@v1
   with:
-    server_url: https://app.copia.io
     token: ${{ secrets.COPIA_TOKEN }}
     owner: my-org
     repo: my-project
@@ -24,7 +23,7 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 - uses: Copia-Labs/create-copia-release@v1
   id: create-release
   with:
-    server_url: https://app.copia.io
+    server_url: https://app.copia.io # optional override
     token: ${{ secrets.COPIA_TOKEN }}
     owner: my-org
     repo: my-project
@@ -45,18 +44,18 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 
 ## Inputs
 
-| Name         | Required | Default   | Description                                                   |
-| ------------ | -------- | --------- | ------------------------------------------------------------- |
-| `server_url` | yes      | —         | Base URL of the Copia instance (e.g. `https://app.copia.io`)  |
-| `token`      | yes      | —         | Personal access token                                         |
-| `owner`      | yes      | —         | Repository owner (user or organization)                       |
-| `repo`       | yes      | —         | Repository name                                               |
-| `tag_name`   | yes      | —         | Tag name for the release (e.g. `v1.0.0`)                      |
-| `target`     | no       | `''`      | Branch or commit SHA to tag (defaults to repo default branch) |
-| `name`       | no       | `''`      | Release title                                                 |
-| `body`       | no       | `''`      | Release description / notes                                   |
-| `draft`      | no       | `'false'` | Create as a draft release                                     |
-| `prerelease` | no       | `'false'` | Mark as a prerelease                                          |
+| Name         | Required | Default                    | Description                                                                                            |
+| ------------ | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `token`      | yes      | —                          | Personal access token                                                                                  |
+| `owner`      | yes      | —                          | Repository owner (user or organization)                                                                |
+| `repo`       | yes      | —                          | Repository name                                                                                        |
+| `tag_name`   | yes      | —                          | Tag name for the release (e.g. `v1.0.0`)                                                               |
+| `target`     | no       | `''`                       | Branch or commit SHA to tag (defaults to repo default branch)                                          |
+| `name`       | no       | `''`                       | Release title                                                                                          |
+| `body`       | no       | `''`                       | Release description / notes                                                                            |
+| `draft`      | no       | `'false'`                  | Create as a draft release                                                                              |
+| `prerelease` | no       | `'false'`                  | Mark as a prerelease                                                                                   |
+| `server_url` | no       | `<URL of workflow origin>` | Base URL of the Copia instance. Defaults to the URL of the server where the workflow was started from. |
 
 ## Outputs
 

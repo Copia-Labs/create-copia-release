@@ -9,9 +9,8 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 ### Minimal Example
 
 ```yaml
-- uses: Copia-Labs/create-copia-release@v1
+- uses: Copia-Labs/create-copia-release@v1.1.0
   with:
-    token: ${{ secrets.COPIA_TOKEN }}
     owner: my-org
     repo: my-project
     tag_name: v1.0.0
@@ -20,11 +19,10 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 ### Full Example
 
 ```yaml
-- uses: Copia-Labs/create-copia-release@v1
+- uses: Copia-Labs/create-copia-release@v1.1.0
   id: create-release
   with:
     server_url: https://app.copia.io # optional override
-    token: ${{ secrets.COPIA_TOKEN }}
     owner: my-org
     repo: my-project
     tag_name: v1.0.0
@@ -46,7 +44,6 @@ Works on both Copia-hosted and self-hosted runners — only requires the Node.js
 
 | Name         | Required | Default                    | Description                                                                                            |
 | ------------ | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `token`      | yes      | —                          | Personal access token                                                                                  |
 | `owner`      | yes      | —                          | Repository owner (user or organization)                                                                |
 | `repo`       | yes      | —                          | Repository name                                                                                        |
 | `tag_name`   | yes      | —                          | Tag name for the release (e.g. `v1.0.0`)                                                               |
